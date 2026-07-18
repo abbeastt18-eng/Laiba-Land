@@ -3,134 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laiba Land</title>
 
-<title>LaibaLand 🌸</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
 
-<link rel="stylesheet" href="style.css">
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffd6e7,#fff0f7,#dff7ff);
+  overflow-x:hidden;
+  color:#333;
+}
+
+.container{
+  text-align:center;
+  padding:40px 20px;
+}
+
+h1{
+  font-size:50px;
+  color:#ff4f9a;
+  animation:float 3s infinite ease-in-out;
+}
+
+.subtitle{
+  margin-top:10px;
+  font-size:18px;
+  color:#777;
+}
+
+.card{
+  margin:35px auto;
+  max-width:600px;
+  background:rgba(255,255,255,0.65);
+  backdrop-filter:blur(15px);
+  padding:30px;
+  border-radius:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.12);
+  animation:show 1.2s ease;
+}
+
+button{
+  margin-top:20px;
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4f9a;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+  background:#ff267e;
+}
+
+.heart{
+  position:fixed;
+  font-size:25px;
+  animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+  from{
+    transform:translateY(-100px);
+  }
+  to{
+    transform:translateY(110vh);
+  }
+}
+
+@keyframes float{
+  50%{
+    transform:translateY(-10px);
+  }
+}
+
+@keyframes show{
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+</style>
 </head>
 
 <body>
 
-<div class="stars"></div>
-<div class="petals"></div>
+<div class="container">
 
-<header class="hero">
+<h1>Laiba Land 💖</h1>
 
-<div class="moon"></div>
+<p class="subtitle">
+A special little world made with love ✨
+</p>
 
 <div class="card">
-
-<h1>✨ LaibaLand ✨</h1>
-
-<h2>A Little Universe Made For You 🌸</h2>
-
-<p id="welcome">
-Loading a special surprise...
+<h2>Welcome 🌸</h2>
+<p>
+This place is created with beautiful memories,
+cute animations and a magical feeling.
 </p>
 
-<div class="loader">
-<div id="progress"></div>
-</div>
-
-<button onclick="startAdventure()">
-Start Adventure ✨
+<button onclick="message()">
+Open Surprise 💝
 </button>
 
 </div>
-
-</header>
-
-
-<main id="adventure" class="hidden">
-
-
-<section class="card">
-
-<h2>🦋 Butterfly Garden</h2>
+<div class="card">
+<h2>✨ Special Moments ✨</h2>
 
 <p>
-Catch a butterfly and unlock a surprise.
+Every little moment can become a beautiful memory.
+Keep smiling and keep shining 🌷
 </p>
 
-<button onclick="butterfly()">
-Catch Butterfly 🦋
-</button>
-
-<p id="butterflyText"></p>
-
-</section>
-
-
-
-<section class="card">
-
-<h2>❤️ Heart Mission</h2>
-
-<p>
-Collect hearts and unlock your reward.
-</p>
-
-<button onclick="heart()">
-Collect Heart ❤️
-</button>
-
-<p id="heartText"></p>
-
-</section>
-
-
-
-<section class="card">
-
-<h2>🎁 Mystery Gift</h2>
-
-<div class="gift" onclick="gift()">
-🎁
+<div style="margin-top:25px;font-size:40px;">
+🌸 💕 🌙 ✨ 🦋
 </div>
 
-<p id="giftText"></p>
-
-</section>
+</div>
 
 
+<div class="card">
+<h2>💌 A Message</h2>
 
-<section class="card">
-
-<h2>🌙 Moon Message</h2>
-
-<button onclick="moon()">
-Touch Moon 🌙
-</button>
-
-<p id="moonText"></p>
-
-</section>
-
-
-
-<section class="final">
-
-<h1>🎆 Mission Complete 🎆</h1>
-
-<p>
-Objective: Make Laiba Smile 😊
+<p id="text">
+Click the button to see a surprise message...
 </p>
 
-<p>
-Status: Successfully Completed ❤️
-</p>
-
-<h2>
-Made with smiles, kindness and a little magic 🌸
-</h2>
-
-</section>
+</div>
 
 
-</main>
+</div>
 
 
-<script src="script.js"></script>
+<script>
+
+function message(){
+document.getElementById("text").innerHTML =
+"✨ You are special and this little world is made with lots of care 💖";
+}
+
+
+// floating hearts
+
+function createHeart(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+}
+
+setInterval(createHeart,500);
+
+
+</script>
+<footer style="
+text-align:center;
+padding:25px;
+font-size:14px;
+color:#777;
+">
+Made with 💖 for Laiba Land ✨
+</footer>
 
 </body>
 </html>
