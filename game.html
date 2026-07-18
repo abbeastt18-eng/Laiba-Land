@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Laiba Game Zone 🎮</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+
+body{
+
+margin:0;
+min-height:100vh;
+
+background:
+linear-gradient(135deg,#16002b,#5b246f);
+
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+overflow:hidden;
+
+}
+
+
+
+.container{
+
+width:90%;
+
+max-width:500px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+padding:30px;
+
+border-radius:30px;
+
+text-align:center;
+
+box-shadow:0 0 40px #ff8bc7;
+
+}
+
+
+
+h1{
+
+font-size:38px;
+
+}
+
+
+
+.gamebox{
+
+margin-top:25px;
+
+height:180px;
+
+background:rgba(255,255,255,.1);
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:70px;
+
+cursor:pointer;
+
+}
+
+
+
+button{
+
+margin-top:20px;
+
+padding:14px 30px;
+
+border:0;
+
+border-radius:30px;
+
+background:#ff78b5;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+}
+
+
+
+.score{
+
+font-size:22px;
+
+margin-top:15px;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+🎮 Smile Game Zone
+</h1>
+
+
+<p>
+Tap the heart and collect happiness ❤️
+</p>
+
+
+<div class="gamebox" onclick="catchHeart()" id="heart">
+
+❤️
+
+</div>
+
+
+<div class="score">
+
+Score:
+<span id="score">
+0
+</span>
+
+</div>
+
+
+
+<button onclick="resetGame()">
+
+Restart 🔄
+
+</button>
+
+
+<h2 id="message"></h2>
+
+
+</div>
+
+
+
+
+<script>
+
+
+let score=0;
+
+
+function catchHeart(){
+
+
+score++;
+
+
+document.getElementById("score").innerHTML=score;
+
+
+
+let messages=[
+
+"❤️ Nice click!",
+
+"🌸 Keep smiling!",
+
+"✨ Happiness unlocked!",
+
+"🦋 Amazing!"
+
+];
+
+
+document.getElementById("message").innerHTML=
+messages[Math.floor(Math.random()*messages.length)];
+
+
+
+document.getElementById("heart").innerHTML=
+["❤️","💖","💗","💕"][Math.floor(Math.random()*4)];
+
+}
+
+
+
+function resetGame(){
+
+score=0;
+
+document.getElementById("score").innerHTML=0;
+
+document.getElementById("message").innerHTML="";
+
+document.getElementById("heart").innerHTML="❤️";
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>
